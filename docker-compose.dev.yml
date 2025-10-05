@@ -1,0 +1,27 @@
+services:
+  server:
+    image: node:20-alpine
+    working_dir: /app/server
+    volumes:
+      - ./server:/app/server
+      - ./client/dist:/app/client/dist   # if you also do 'npm run build' to test prod assets
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      REALTIME_MODEL: ${REALTIME_MODEL:-gpt-realtime}
+      REALTIME_VOICE: ${REALTIME_VOICE:-alloy}
+      AUDIO_SAMPLE_RATE: ${AUDIO_SAMPLE_RATE:-24000}
+      PORT: 3001
+    command: sh -c "npm i && node index.js"
+    ports:
+      - "3001:3001"
+
+  client:
+    image: node:20-alpine
+    working_dir: /app/client
+    volumes:
+      - ./client:/app/client
+    environment:
+      VITE_API_BASE: http://localhost:3001
+    command: sh -c "npm i && npm run dev -- --host=0.0.0.0"
+    ports:
+      - "5173:5173"

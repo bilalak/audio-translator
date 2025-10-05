@@ -1,0 +1,24 @@
+services:
+  app:
+    # Build the image using your multi-stage Dockerfile (builds client + runs server)
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_VERSION: 20-alpine
+    image: realtime-arabic-english:latest
+
+    # Expose the Node server (serves built client + WS + WebRTC SDP bridge)
+    ports:
+      - "${PORT:-3001}:3001"
+
+    # Inject environment variables from the root .env
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      REALTIME_MODEL: ${REALTIME_MODEL:-gpt-realtime}
+      REALTIME_VOICE: ${REALTIME_VOICE:-alloy}
+      AUDIO_SAMPLE_RATE: ${AUDIO_SAMPLE_RATE:-24000}
+      PORT: 3001
+
+    # Restart if the container ever crashes
+    restart: unless-stopped
