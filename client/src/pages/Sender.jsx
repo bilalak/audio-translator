@@ -6,10 +6,7 @@ const TARGET_RATE = 24000;
 const LANGS = [
   { code: 'ar', label: 'Arabic' },
   { code: 'en', label: 'English' },
-  { code: 'fr', label: 'French' },
-  { code: 'es', label: 'Spanish' },
-  { code: 'de', label: 'German' },
-  { code: 'zh', label: 'Chinese' }
+  { code: 'fr', label: 'French' }
 ];
 
 export default function Sender() {
