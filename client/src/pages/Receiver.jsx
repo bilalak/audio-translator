@@ -9,7 +9,7 @@ export default function Receiver(){
   const ws=useRef(null); const ac=useRef(null); const node=useRef(null); const t0=useRef(Date.now());
   const segsIn=useRef([]), segStartIn=useRef(null); const segsOut=useRef([]), segStartOut=useRef(null);
   async function initPlayer(){ const A=new (window.AudioContext||window.webkitAudioContext)({sampleRate:TARGET_RATE});
-    ac.current=A; await A.audioWorklet.addModule('/src/audio/pcm-player.worklet.js'); const n=new AudioWorkletNode(A,'pcm-player-processor'); n.connect(A.destination); node.current=n; }
+    ac.current=A; await A.audioWorklet.addModule(new URL('../audio/pcm-player.worklet.js', import.meta.url)); const n=new AudioWorkletNode(A,'pcm-player-processor'); n.connect(A.destination); node.current=n; }
   useEffect(()=>{ const w=new WebSocket(`${location.origin.replace(/^http/,'ws')}/ws/receiver`);
     w.onopen=async()=>{ setStatus('Connected'); if(!ac.current) await initPlayer(); if(ac.current.state==='suspended') await ac.current.resume(); t0.current=Date.now(); };
     w.onclose=()=>setStatus('Disconnected'); w.onerror=()=>setStatus('Error');

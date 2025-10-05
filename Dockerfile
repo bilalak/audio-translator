@@ -10,7 +10,7 @@ WORKDIR /app/client
 COPY client/package*.json ./
 RUN npm i --no-audit --no-fund
 COPY client/ ./
-RUN npm run
+RUN npm run build
 
 ###############################################
 # Stage 2: Install server deps (production)

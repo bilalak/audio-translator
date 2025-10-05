@@ -27,7 +27,7 @@ export default function Sender(){
   }
   async function initAudio(){ const ms=await navigator.mediaDevices.getUserMedia({audio:true}); stream.current=ms;
     const A=new (window.AudioContext||window.webkitAudioContext)(); ac.current=A; fromRate.current=A.sampleRate;
-    await A.audioWorklet.addModule('/src/audio/mic-capture.worklet.js'); const n=new AudioWorkletNode(A,'mic-capture-processor');
+    await A.audioWorklet.addModule(new URL('../audio/mic-capture.worklet.js', import.meta.url)); const n=new AudioWorkletNode(A,'mic-capture-processor');
     n.port.onmessage=(e)=>{ if(mode==='ptt'&&!ptt) return; const rs=resampleFloat32(e.data, fromRate.current||48000, TARGET_RATE);
       const int16=floatTo16BitPCM(rs); ws.current?.send(JSON.stringify({type:'audio',audio:bytesToBase64(new Uint8Array(int16.buffer))})); };
     const srcNode=A.createMediaStreamSource(ms); srcNode.connect(n); A.destination.disconnect();
