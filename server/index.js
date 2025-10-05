@@ -21,6 +21,20 @@ app.use('/webrtc/sdp', bodyParser.text({ type: ['application/sdp', 'text/plain']
 
 const distDir = path.resolve(__dirname, '../client/dist');
 app.use(express.static(distDir));
+
+// (A) Log requests (temporary, helps us see what's being requested)
+app.use((req, _res, next) => { console.log('[HTTP]', req.method, req.url); next(); });
+
+// (B) Serve assets with long cache
+app.use('/assets', express.static(path.join(distDir, 'assets'), {
+  immutable: true,
+  maxAge: '1y',
+}));
+
+// (C) Serve other static files (index.html, favicon, etc.)
+app.use(express.static(distDir));
+
+// (D) SPA fallback (must be last)
 app.get('*', (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
 
 const server = http.createServer(app);
