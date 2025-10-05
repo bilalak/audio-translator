@@ -8,10 +8,9 @@ FROM node:${NODE_VERSION} AS client-build
 
 WORKDIR /app/client
 COPY client/package*.json ./
-RUN npm install -g npm@11.6.1
 RUN npm i --no-audit --no-fund
 COPY client/ ./
-RUN npm run build
+RUN npm run
 
 ###############################################
 # Stage 2: Install server deps (production)
