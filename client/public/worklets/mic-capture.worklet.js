@@ -1,5 +1,3 @@
-// mic-capture.worklet.js
-
 class MicCaptureProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
